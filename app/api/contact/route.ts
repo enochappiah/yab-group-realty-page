@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
 
     // Send email using Resend
     const result = await resend.emails.send({
-      from: "onboarding@resend.dev", // You'll need to change this to your verified domain
+      from: "contact@yabgrouprealestate.com",
       to: "info@yabgrouprealestate.com",
       replyTo: email,
       subject: `New Property Inquiry from ${firstName} ${lastName}`,
