@@ -1,16 +1,28 @@
 const propertyManagement = [
-  "24/7 Maintenance Team Available",
-  "Residential Property Management",
-  "Commercial Property Management",
-  "Rent Collection & Financial Reporting",
-  "Property Inspections",
-  "Emergency Maintenance Response",
+  "Investor Property Management",
+  "Residential & Commercial Property Sales",
+  "Property Marketing & Listing Services",
+  "Investment Analysis & Consulting",
+  "Property Management Solutions",
+  "Tenant Placement Services",
+  "Market Valuation & Pricing Strategies",
+  "Real Estate Portfolio Growth Planning"
 ]
 
 const realEstate = [
-  "Tenant Placement & Leasing Services",
-  "First-time Homebuyer Support",
-  "Investor-Focused Solutions",
+  "Identify high-return investment opportunities",
+  "Analyze cash flow and ROI potential",
+  "Locate off-market and distressed properties",
+  "Negotiate favorable purchase terms",
+  "Coordinate inspections and due diligence"
+]
+
+const propertySelling = [
+  "Market properites to qualified buyers and investors",
+  "Provide comparative market analysis (CMA)",
+  "Develop pricing strategies to maximize value",
+  "Manage showings and open houses",
+  "Negotiate offers and oversee contract-to-closing process"
 ]
 
 function CheckRow({ label }: { label: string }) {
@@ -44,14 +56,14 @@ export function Services() {
           </h2>
         </div>
 
-        {/* Area 1: Property Management */}
+        {/* Area 1: Services */}
         <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            {/* <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Area 01
-            </p>
+            </p> */}
             <h3 className="mt-3 font-serif text-3xl font-medium text-foreground">
-              Property Management
+              Our Services
             </h3>
             <ul className="mt-6">
               {propertyManagement.map((item) => (
@@ -61,8 +73,7 @@ export function Services() {
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
             <img
-              src="/images/services-management.png"
-              alt="Elegant modern living room interior with neutral palette"
+              src="/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG"
               className="h-full w-full object-cover"
             />
           </div>
@@ -72,17 +83,16 @@ export function Services() {
         <div className="mt-20 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-last aspect-[5/4] overflow-hidden rounded-2xl lg:order-first">
             <img
-              src="/images/real-estate.png"
-              alt="Bright modern kitchen and dining space in a luxury home"
+              src="/images/IMG_4539.JPG"
               className="h-full w-full object-cover"
             />
           </div>
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            {/* <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Area 02
-            </p>
+            </p> */}
             <h3 className="mt-3 font-serif text-3xl font-medium text-foreground">
-              Real Estate Services
+              Investor Property Purchase
             </h3>
             <ul className="mt-6">
               {realEstate.map((item) => (
@@ -92,10 +102,33 @@ export function Services() {
           </div>
         </div>
 
+         {/* Area 3: Property Selling */}
+        <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            {/* <p className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Area 01
+            </p> */}
+            <h3 className="mt-3 font-serif text-3xl font-medium text-foreground">
+              Property Selling
+            </h3>
+            <ul className="mt-6">
+              {propertySelling.map((item) => (
+                <CheckRow key={item} label={item} />
+              ))}
+            </ul>
+          </div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
+            <img
+              src="/images/dillon-kydd-2keCPb73aQY-unsplash.jpg"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
         {/* Area 3: Commitment */}
         <div className="mt-20 rounded-2xl bg-primary px-8 py-16 text-center sm:px-16 lg:py-20">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground/60">
-            Area 03 — Our Commitment
+            Our Commitment
           </p>
           <p className="mx-auto mt-6 max-w-3xl text-balance font-serif text-3xl font-medium leading-snug text-primary-foreground sm:text-4xl">
             Commitment to Exceptional Customer Service and Asset Protection.

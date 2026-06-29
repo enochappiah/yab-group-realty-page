@@ -4,13 +4,13 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-36 lg:grid-cols-2 lg:gap-16 lg:pb-28 lg:pt-44">
         <div className="flex flex-col">
           <span className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-            Tampa, Florida
+            DMV Area
           </span>
           <h1 className="text-balance font-serif text-5xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
             Elevated Real Estate &amp; Property Management Services.
           </h1>
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-            Serving the Tampa, Florida area with tailored real estate guidance,
+            Serving the DMV Area with tailored real estate guidance,
             property management, and investment support.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -32,8 +32,8 @@ export function Hero() {
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:aspect-[4/5]">
             <img
-              src="/images/hero-property.png"
-              alt="Modern luxury residential building exterior in Tampa at golden hour"
+              src="/images/IMG_4538.JPG"
+              alt="Modern luxury residential building exterior in the DMV Area at golden hour"
               className="h-full w-full object-cover"
             />
           </div>

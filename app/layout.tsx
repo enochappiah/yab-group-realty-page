@@ -11,26 +11,21 @@ const cormorant = Cormorant_Garamond({
 })
 
 export const metadata: Metadata = {
-  title: 'YAB Group | Real Estate & Property Management in Tampa, FL',
+  title: 'YAB Group | Real Estate & Property Management in the DMV Area',
   description:
-    'YAB Group offers elevated real estate and property management services in Tampa, Florida — tailored guidance, full-service management, and investment support for owners and investors.',
-  generator: 'v0.app',
+    'YAB Group offers elevated real estate and property management services in the DMV Area — tailored guidance, full-service management, and investment support for owners and investors.',
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
+        url: '/5A3E8153-AE1F-4C62-92AC-EA0B8F8AC67B.PNG',
         media: '(prefers-color-scheme: light)',
       },
       {
-        url: '/icon-dark-32x32.png',
+        url: '/5A3E8153-AE1F-4C62-92AC-EA0B8F8AC67B.PNG',
         media: '(prefers-color-scheme: dark)',
       },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
     ],
-    apple: '/apple-icon.png',
+    apple: '/5A3E8153-AE1F-4C62-92AC-EA0B8F8AC67B.PNG',
   },
 }
 

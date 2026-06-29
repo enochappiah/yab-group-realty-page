@@ -4,10 +4,41 @@ import { useState, type FormEvent } from "react"
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    setError(null)
+
+    try {
+      const formData = new FormData(e.currentTarget)
+      const data = {
+        firstName: formData.get("firstName"),
+        lastName: formData.get("lastName"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        service: formData.get("service"),
+        message: formData.get("message"),
+      }
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to send inquiry")
+      }
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -34,7 +65,7 @@ export function Contact() {
           </p>
           <div className="mt-10 space-y-2 text-primary-foreground/80">
             <p className="text-sm">info@yabgrouprealestate.com</p>
-            <p className="text-sm">Tampa, Florida</p>
+            {/* <p className="text-sm">DMV Area</p> */}
           </div>
         </div>
 
@@ -51,37 +82,45 @@ export function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              {error && (
+                <div className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+                  {error}
+                </div>
+              )}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field id="firstName" label="First Name">
-                  <input id="firstName" name="firstName" type="text" required className={inputClass} />
+                  <input id="firstName" name="firstName" type="text" required className={inputClass} disabled={loading} />
                 </Field>
                 <Field id="lastName" label="Last Name">
-                  <input id="lastName" name="lastName" type="text" required className={inputClass} />
+                  <input id="lastName" name="lastName" type="text" required className={inputClass} disabled={loading} />
                 </Field>
               </div>
               <Field id="email" label="Email">
-                <input id="email" name="email" type="email" required className={inputClass} />
+                <input id="email" name="email" type="email" required className={inputClass} disabled={loading} />
               </Field>
               <Field id="phone" label="Phone">
-                <input id="phone" name="phone" type="tel" className={inputClass} />
+                <input id="phone" name="phone" type="tel" className={inputClass} disabled={loading} />
               </Field>
               <Field id="service" label="What services are you interested in?">
-                <select id="service" name="service" required defaultValue="" className={inputClass}>
-                  <option value="" disabled>
-                    Select a service
-                  </option>
-                  <option value="property-management">Property Management</option>
-                  <option value="real-estate">Real Estate Services</option>
-                </select>
+                <input
+                  id="service"
+                  name="service"
+                  type="text"
+                  required
+                  placeholder="e.g. property management, commercial leasing, consulting"
+                  className={inputClass}
+                  disabled={loading}
+                />
               </Field>
               <Field id="message" label="Message">
-                <textarea id="message" name="message" rows={4} className={inputClass} />
+                <textarea id="message" name="message" rows={4} className={inputClass} disabled={loading} />
               </Field>
               <button
                 type="submit"
-                className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                disabled={loading}
+                className="mt-1 inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Inquiry
+                {loading ? "Sending..." : "Send Inquiry"}
               </button>
             </form>
           )}

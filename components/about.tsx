@@ -1,5 +1,5 @@
 const stats = [
-  { value: "Local", label: "Tampa Bay market expertise" },
+  { value: "Local", label: "DMV Area market expertise" },
   { value: "Out-of-State", label: "Remote owner support" },
   { value: "International", label: "Global investor guidance" },
 ]
@@ -24,7 +24,7 @@ export function About() {
             Maximizing your investment potential, wherever you are.
           </h2>
           <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
-            YAB Group brings deep local knowledge of the Tampa Bay market
+            YAB Group brings deep local knowledge of the DMV Area market
             together with a hands-on, detail-driven approach to property
             management. Whether you are a local owner, managing assets from out
             of state, or investing internationally, our team is dedicated to

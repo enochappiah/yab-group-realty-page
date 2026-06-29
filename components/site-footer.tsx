@@ -18,7 +18,7 @@ export function SiteFooter() {
             </p>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Elevated real estate and property management services for owners
-              and investors across the Tampa Bay area.
+              and investors across the DMV Area.
             </p>
           </div>
 
@@ -32,10 +32,10 @@ export function SiteFooter() {
             >
               info@yabgrouprealestate.com
             </a>
-            <span className="text-sm text-foreground/80">Tampa, Florida</span>
+            {/* <span className="text-sm text-foreground/80">DMV Area</span> */}
           </div>
 
-          <nav className="flex flex-col gap-3" aria-label="Footer">
+          {/* <nav className="flex flex-col gap-3" aria-label="Footer">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Legal
             </p>
@@ -48,7 +48,7 @@ export function SiteFooter() {
                 {link.label}
               </a>
             ))}
-          </nav>
+          </nav> */}
         </div>
 
         <div className="mt-12 border-t border-border/70 pt-6">
