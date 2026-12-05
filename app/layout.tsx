@@ -1,17 +1,27 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import { DM_Sans, Playfair_Display } from 'next/font/google'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
 import './globals.css'
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
+const dmSans = DM_Sans({
+  variable: '--font-dm-sans',
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+})
+
+const playfair = Playfair_Display({
+  variable: '--font-playfair',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
-  title: 'YAB Group | Real Estate & Property Management in the DMV Area',
+  title: {
+    default: 'YAB Group | Real Estate & Property Management in the DMV Area',
+    template: '%s — YAB Group',
+  },
   description:
     'YAB Group offers elevated real estate and property management services in the DMV Area — tailored guidance, full-service management, and investment support for owners and investors.',
   icons: {
@@ -35,9 +45,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable} bg-background`}>
-      <body className="font-sans antialiased">
-        {children}
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${playfair.variable} dark bg-background`}
+    >
+      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

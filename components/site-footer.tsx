@@ -1,61 +1,55 @@
-const footerLinks = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Service", href: "#" },
-  { label: "Accessibility", href: "#" },
-]
+import Link from 'next/link'
+import { BrandLogo } from '@/components/brand-logo'
+import { NAV_LINKS, SITE_EMAIL } from '@/lib/site-data'
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/70 bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-sm">
-            <span className="font-serif text-2xl font-semibold tracking-tight text-foreground">
-              YAB Group
-            </span>
-            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Real Estate &amp; Property Management
-            </p>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+          <div className="flex max-w-xs flex-col gap-4">
+            <Link href="/" aria-label="YAB Group Home" className="w-fit">
+              <BrandLogo compact />
+            </Link>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               Elevated real estate and property management services for owners
               and investors across the DMV Area.
             </p>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              Contact
-            </p>
             <a
-              href="mailto:info@yabgrouprealestate.com"
-              className="text-sm text-foreground/80 transition-colors hover:text-foreground"
+              href={`mailto:${SITE_EMAIL}`}
+              className="text-sm text-primary transition-colors hover:text-primary/80"
             >
-              info@yabgrouprealestate.com
+              {SITE_EMAIL}
             </a>
-            {/* <span className="text-sm text-foreground/80">DMV Area</span> */}
           </div>
 
-          {/* <nav className="flex flex-col gap-3" aria-label="Footer">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              Legal
+          <nav
+            className="flex flex-col gap-4"
+            aria-label="Footer navigation"
+          >
+            <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              Navigation
             </p>
-            {footerLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm text-foreground/80 transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav> */}
+            <ul className="flex flex-col gap-3">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-foreground/60 transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div className="mt-12 border-t border-border/70 pt-6">
+        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} YAB Group Real Estate &amp; Property
-            Management. All rights reserved.
+            {`© ${new Date().getFullYear()} YAB Group Real Estate & Property Management. All rights reserved.`}
           </p>
+          <div className="h-px w-16 bg-primary/60" aria-hidden="true" />
         </div>
       </div>
     </footer>
