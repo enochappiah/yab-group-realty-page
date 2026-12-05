@@ -1,109 +1,121 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from "react"
-import { cn } from "@/lib/utils"
-
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-]
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
+import { NAV_LINKS } from '@/lib/site-data'
+import { cn } from '@/lib/utils'
 
 export function SiteHeader() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
-    window.addEventListener("scroll", onScroll)
-    return () => window.removeEventListener("scroll", onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border/70 bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
+        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+        scrolled || open
+          ? 'border-b border-border bg-background/95 backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-        <a href="#home" className="flex flex-col leading-none">
-          <span className="font-serif text-2xl font-semibold tracking-tight text-foreground">
-            YAB Group
-          </span>
-          <span className="text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
-            Real Estate &amp; Property Management
-          </span>
-        </a>
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-10">
+        <Link href="/" aria-label="YAB Group Home" className="shrink-0">
+          <BrandLogo />
+        </Link>
 
-        <nav className="hidden items-center gap-10 md:flex" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#contact"
-          className="hidden rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:inline-block"
+        <nav
+          className="hidden items-center gap-10 md:flex"
+          aria-label="Main navigation"
         >
-          Request a Consultation
-        </a>
+          {NAV_LINKS.map((link) => {
+            const isActive = pathname === link.href
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'relative text-sm font-medium uppercase tracking-widest transition-colors duration-300',
+                  isActive
+                    ? 'text-primary'
+                    : 'text-foreground/70 hover:text-foreground',
+                )}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-0 -bottom-1 h-px bg-primary"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            )
+          })}
+
+          <Link
+            href="/contact"
+            className="ml-4 border border-primary px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+          >
+            Get In Touch
+          </Link>
+        </nav>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center text-foreground md:hidden"
-          aria-label="Toggle menu"
+          className="flex h-10 w-10 items-center justify-center text-foreground transition-colors hover:text-primary md:hidden"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
         >
-          <div className="space-y-1.5">
-            <span
-              className={cn(
-                "block h-0.5 w-6 bg-current transition-transform",
-                open && "translate-y-2 rotate-45",
-              )}
-            />
-            <span className={cn("block h-0.5 w-6 bg-current transition-opacity", open && "opacity-0")} />
-            <span
-              className={cn(
-                "block h-0.5 w-6 bg-current transition-transform",
-                open && "-translate-y-2 -rotate-45",
-              )}
-            />
-          </div>
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-border/70 bg-background md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-secondary"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
+        <div className="border-t border-border bg-background md:hidden">
+          <nav
+            className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-6"
+            aria-label="Mobile navigation"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    'border-b border-border/60 py-4 text-sm font-medium uppercase tracking-widest transition-colors',
+                    isActive
+                      ? 'text-primary'
+                      : 'text-foreground/75 hover:text-foreground',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+            <Link
+              href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-primary px-6 py-3 text-center text-sm font-medium text-primary-foreground"
+              className="mt-6 block w-full border border-primary py-3.5 text-center text-xs font-medium uppercase tracking-widest text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
             >
-              Request a Consultation
-            </a>
+              Get In Touch
+            </Link>
           </nav>
         </div>
       )}

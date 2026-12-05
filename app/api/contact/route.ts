@@ -1,56 +1,80 @@
-import { Resend } from "resend"
-import { NextRequest, NextResponse } from "next/server"
+import { Resend } from 'resend'
+import { NextRequest, NextResponse } from 'next/server'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { firstName, lastName, email, phone, service, message } = body
-
-    // Validate required fields
-    if (!firstName || !lastName || !email || !service) {
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not configured')
       return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
+        { error: 'Email service is not configured' },
+        { status: 500 },
       )
     }
 
-    // Send email using Resend
+    const resend = new Resend(apiKey)
+    const body = await request.json()
+    const { firstName, lastName, email, phone, service, message } = body
+
+    if (!firstName || !lastName || !email || !service) {
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 },
+      )
+    }
+
+    const safeFirst = escapeHtml(String(firstName))
+    const safeLast = escapeHtml(String(lastName))
+    const safeEmail = escapeHtml(String(email))
+    const safePhone = phone ? escapeHtml(String(phone)) : ''
+    const safeService = escapeHtml(String(service))
+    const safeMessage = message
+      ? escapeHtml(String(message)).replace(/\n/g, '<br>')
+      : ''
+
     const result = await resend.emails.send({
-      from: "contact@yabgrouprealestate.com",
-      to: "info@yabgrouprealestate.com",
-      replyTo: email,
+      from: 'contact@yabgrouprealestate.com',
+      to: 'info@yabgrouprealestate.com',
+      replyTo: String(email),
       subject: `New Property Inquiry from ${firstName} ${lastName}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px;">
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ""}
-          <p><strong>Service:</strong> ${service === "property-management" ? "Property Management" : "Real Estate Services"}</p>
-          ${message ? `<p><strong>Message:</strong></p><p>${message.replace(/\n/g, "<br>")}</p>` : ""}
+          <p><strong>Name:</strong> ${safeFirst} ${safeLast}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          ${safePhone ? `<p><strong>Phone:</strong> ${safePhone}</p>` : ''}
+          <p><strong>Inquiry Type:</strong> ${safeService}</p>
+          ${safeMessage ? `<p><strong>Message:</strong></p><p>${safeMessage}</p>` : ''}
         </div>
       `,
     })
 
     if (result.error) {
-      console.error("Resend error:", result.error)
+      console.error('Resend error:', result.error)
       return NextResponse.json(
-        { error: "Failed to send email" },
-        { status: 500 }
+        { error: 'Failed to send email' },
+        { status: 500 },
       )
     }
 
     return NextResponse.json(
       { success: true, id: result.data?.id },
-      { status: 200 }
+      { status: 200 },
     )
   } catch (error) {
-    console.error("Error:", error)
+    console.error('Error:', error)
     return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
+      { error: 'Internal server error' },
+      { status: 500 },
     )
   }
 }
