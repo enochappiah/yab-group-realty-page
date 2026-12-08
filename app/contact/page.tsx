@@ -1,18 +1,34 @@
 import type { Metadata } from 'next'
 import { Clock, Globe, Mail, MapPin } from 'lucide-react'
 import { ContactForm } from '@/components/contact'
+import { JsonLd } from '@/components/json-ld'
 import { PageHero } from '@/components/page-hero'
+import {
+  createPageMetadata,
+  getBreadcrumbJsonLd,
+  getContactPageJsonLd,
+} from '@/lib/seo'
 import { DMV_MARKETS, SITE_EMAIL } from '@/lib/site-data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Contact',
   description:
     'Contact YAB Group to request a LIHTC or HUD property management proposal, first-time homebuyer consultation, or real estate advisory session in the DMV Area.',
-}
+  path: '/contact',
+  ogImage: '/images/contact-property.png',
+  ogImageAlt: 'Modern twilight architectural residence represented by YAB Group',
+})
 
 export default function ContactPage() {
   return (
     <main>
+      <JsonLd data={getContactPageJsonLd()} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ])}
+      />
       <PageHero
         eyebrow="Contact"
         title="Let’s Start a Conversation"
@@ -43,9 +59,9 @@ export default function ContactPage() {
               <p className="text-xs font-medium uppercase tracking-widest text-primary">
                 Our Office
               </p>
-              <h3 className="mt-3 font-heading text-2xl font-bold text-foreground">
+              <h2 className="mt-3 font-heading text-2xl font-bold text-foreground">
                 YAB Group
-              </h3>
+              </h2>
               <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
                 Real Estate &amp; Property Management
               </p>
@@ -122,9 +138,9 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h3 className="font-heading text-2xl font-bold text-foreground">
+              <h2 className="font-heading text-2xl font-bold text-foreground">
                 Markets We Serve
-              </h3>
+              </h2>
               <div className="my-5 h-px w-8 bg-primary" aria-hidden="true" />
               <div className="grid grid-cols-2 gap-x-8 gap-y-5">
                 {DMV_MARKETS.map((market) => (

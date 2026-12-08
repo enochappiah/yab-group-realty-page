@@ -1,9 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CtaBand } from '@/components/cta-band'
 import { Hero } from '@/components/hero'
 import { Reveal } from '@/components/reveal'
+import { createPageMetadata, SITE_DESCRIPTION } from '@/lib/seo'
 import { FEATURED_PROPERTIES, WHY_PILLARS } from '@/lib/site-data'
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'YAB Group | Real Estate & Property Management in the DMV Area',
+  description: SITE_DESCRIPTION,
+  path: '/',
+})
 
 const DISCIPLINES = [
   {
@@ -120,6 +128,8 @@ export default function HomePage() {
                   <img
                     src={property.image}
                     alt={property.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div

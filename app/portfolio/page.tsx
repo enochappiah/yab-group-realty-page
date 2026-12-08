@@ -1,13 +1,23 @@
 import type { Metadata } from 'next'
 import { CtaBand } from '@/components/cta-band'
+import { JsonLd } from '@/components/json-ld'
 import { PageHero } from '@/components/page-hero'
 import { PortfolioShowcase } from '@/components/portfolio-showcase'
+import {
+  createPageMetadata,
+  getBreadcrumbJsonLd,
+  getPortfolioPageJsonLd,
+} from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Portfolio',
   description:
     'Explore representative LIHTC and HUD affordable housing, multifamily, single-family homebuyer, and commercial real estate assets served by YAB Group across the DMV Area.',
-}
+  path: '/portfolio',
+  ogImage: '/images/portfolio-hero.jpg',
+  ogImageAlt:
+    'Aerial top-down view of a modern urban skyline and commercial district',
+})
 
 const PORTFOLIO_METRICS = [
   { value: 'DC · MD · VA', label: 'DMV Markets Served' },
@@ -19,6 +29,13 @@ const PORTFOLIO_METRICS = [
 export default function PortfolioPage() {
   return (
     <main>
+      <JsonLd data={getPortfolioPageJsonLd()} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ])}
+      />
       <PageHero
         eyebrow="Portfolio"
         title="Properties Built to Perform"

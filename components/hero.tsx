@@ -11,6 +11,8 @@ export function Hero() {
       <img
         src="/images/IMG_4538.JPG"
         alt="Contemporary residential townhomes in the DMV Area at dusk"
+        fetchPriority="high"
+        decoding="sync"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       <div
@@ -25,17 +27,22 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-10">
         <div className="max-w-3xl">
           <p className="mb-6 text-xs font-medium uppercase tracking-widest text-primary">
-            Real Estate Brokerage &amp; Property Management &middot; DMV Area
+            Property Management &amp; Home Buying and Acquisitions
           </p>
           <div className="mb-8 h-px w-12 bg-primary" aria-hidden="true" />
           <h1 className="font-heading text-5xl font-bold leading-none text-white md:text-7xl lg:text-8xl">
-            Elevated Real Estate That Endures.
+            Property Management. Real Estate. Lasting Value.
           </h1>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
-            Guiding first-time homebuyers, residential sellers, and investors
-            across the DMV Area — alongside specialized affordable housing,
-            LIHTC, and HUD property management for multifamily and single-family
-            portfolios.
+            Providing comprehensive property management and asset management solutions 
+            across the DMV area. We specialize in multifamily and single-family property 
+            operations, affordable housing management, LIHTC compliance, and HUD-assisted 
+            housing programs. We also support first-time homebuyers and real estate 
+            investors through informed guidance and strategic property acquisition 
+            opportunities. Our focus is on maximizing asset performance, maintaining 
+            regulatory compliance, protecting property value, and delivering exceptional 
+            real estate and management services for property owners, homebuyers, and 
+            investors.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link

@@ -1,18 +1,34 @@
 import type { Metadata } from 'next'
 import { CtaBand } from '@/components/cta-band'
+import { JsonLd } from '@/components/json-ld'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
+import {
+  createPageMetadata,
+  getAboutPageJsonLd,
+  getBreadcrumbJsonLd,
+} from '@/lib/seo'
 import { ABOUT_VALUES, CLIENT_PROFILES } from '@/lib/site-data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'About',
   description:
     'Learn about YAB Group — our DMV real estate brokerage for first-time homebuyers, sellers, and investors, and our specialized LIHTC, HUD, multifamily, and single-family property management expertise.',
-}
+  path: '/about',
+  ogImage: '/images/about-office.png',
+  ogImageAlt: 'YAB Group executive office interior overlooking the city skyline',
+})
 
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={getAboutPageJsonLd()} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ])}
+      />
       <PageHero
         eyebrow="About YAB Group"
         title="Built on Conviction. Driven by Results."
@@ -130,6 +146,8 @@ export default function AboutPage() {
                     <img
                       src={profile.image}
                       alt={profile.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>

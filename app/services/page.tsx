@@ -1,7 +1,13 @@
 import type { Metadata } from 'next'
 import { CtaBand } from '@/components/cta-band'
+import { JsonLd } from '@/components/json-ld'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
+import {
+  createPageMetadata,
+  getBreadcrumbJsonLd,
+  getServicesJsonLd,
+} from '@/lib/seo'
 import {
   ACQUISITION_SERVICES,
   AFFORDABLE_HOUSING_PILLARS,
@@ -11,11 +17,20 @@ import {
   SELLING_SERVICES,
 } from '@/lib/site-data'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Services',
   description:
     'Specialized affordable housing, LIHTC, and HUD property management for multifamily and single-family properties, plus real estate brokerage for first-time homebuyers, sellers, and investors in the DMV Area.',
-}
+  path: '/services',
+  keywords: [
+    'LIHTC compliance management',
+    'HUD NSPIRE inspection readiness',
+    'Project-Based Section 8 management',
+    'Housing Choice Voucher property management',
+    'first-time homebuyer guidance Washington DC Maryland Virginia',
+    'investment property acquisition underwriting DMV',
+  ],
+})
 
 const PROPERTY_MANAGEMENT_FOCUS = [
   'LIHTC Tax-Credit Communities',
@@ -27,6 +42,13 @@ const PROPERTY_MANAGEMENT_FOCUS = [
 export default function ServicesPage() {
   return (
     <main>
+      <JsonLd data={getServicesJsonLd()} />
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ])}
+      />
       <PageHero
         eyebrow="Our Services"
         title="Compliance-Driven Management. Full-Spectrum Brokerage."
@@ -78,6 +100,8 @@ export default function ServicesPage() {
                   <img
                     src="/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG"
                     alt="Modern three-story brick multifamily residences managed in the DMV Area"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -136,6 +160,8 @@ export default function ServicesPage() {
                   <img
                     src="/images/services-management.png"
                     alt="Well-appointed residential interior reflecting high property stewardship standards"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -199,6 +225,8 @@ export default function ServicesPage() {
                   <img
                     src="/images/real-estate.png"
                     alt="Bright modern residential kitchen and dining space welcoming first-time homebuyers"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -256,6 +284,8 @@ export default function ServicesPage() {
                   <img
                     src="/images/IMG_4539.JPG"
                     alt="Row of Mid-Atlantic colonial townhomes at twilight"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -313,6 +343,8 @@ export default function ServicesPage() {
                   <img
                     src="/images/IMG_4538.JPG"
                     alt="Contemporary residential townhomes prepared for sale"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
