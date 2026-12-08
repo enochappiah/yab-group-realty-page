@@ -8,7 +8,7 @@ type FilterOption = 'all' | 'residential' | 'commercial'
 
 const FILTERS: { id: FilterOption; label: string }[] = [
   { id: 'all', label: 'All Properties' },
-  { id: 'residential', label: 'Residential' },
+  { id: 'residential', label: 'Residential & Affordable Housing' },
   { id: 'commercial', label: 'Commercial & Investment' },
 ]
 
@@ -111,16 +111,17 @@ export function PortfolioShowcase() {
           <div className="mx-auto max-w-7xl px-6 md:px-10">
             <div className="max-w-2xl">
               <p className="text-xs font-medium uppercase tracking-widest text-primary">
-                Residential Holdings
+                Residential &amp; Affordable Housing
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
-                Townhomes &amp; Single-Family
+                Multifamily, Townhomes &amp; Single-Family
               </h2>
               <div className="my-6 h-px w-10 bg-primary" aria-hidden="true" />
               <p className="text-base leading-relaxed text-muted-foreground">
-                Curated residential residences across Washington, D.C.,
-                Maryland, and Northern Virginia managed for durable occupancy
-                and long-term appreciation.
+                LIHTC and HUD-assisted multifamily communities, voucher-ready
+                single-family homes, and residential properties ideal for
+                first-time and move-up homebuyers across Washington, D.C.,
+                Maryland, and Northern Virginia.
               </p>
             </div>
 

@@ -6,14 +6,14 @@ import { PortfolioShowcase } from '@/components/portfolio-showcase'
 export const metadata: Metadata = {
   title: 'Portfolio',
   description:
-    'Explore representative residential, multi-home investor, and commercial real estate holdings overseen by YAB Group across the DMV Area.',
+    'Explore representative LIHTC and HUD affordable housing, multifamily, single-family homebuyer, and commercial real estate assets served by YAB Group across the DMV Area.',
 }
 
 const PORTFOLIO_METRICS = [
   { value: 'DC · MD · VA', label: 'DMV Markets Served' },
-  { value: 'Residential', label: 'Townhomes & Single-Family' },
-  { value: 'Commercial', label: 'Office & Investor Holdings' },
-  { value: '360°', label: 'Management & Advisory' },
+  { value: 'LIHTC · HUD', label: 'Affordable & Voucher Housing' },
+  { value: 'Multi & SFH', label: 'Multifamily & Single-Family' },
+  { value: '360°', label: 'Management & Brokerage' },
 ] as const
 
 export default function PortfolioPage() {
@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Properties Built to Perform"
-        subtitle="Representative residential townhomes, single-family homes, and commercial investment assets overseen with hands-on stewardship across the DMV Area."
+        subtitle="Representative multifamily communities, LIHTC and HUD-compliant housing, single-family homes for first-time buyers, and commercial investment assets served across the DMV Area."
         image="/images/portfolio-hero.jpg"
         imageAlt="Aerial top-down view of a modern urban skyline and commercial district"
       />
@@ -49,8 +49,8 @@ export default function PortfolioPage() {
       <PortfolioShowcase />
 
       <CtaBand
-        title="Interested in Our Portfolio?"
-        subtitle="Connect with our team to discuss management solutions, acquisition opportunities, or selling a DMV property."
+        title="Interested in Working Together?"
+        subtitle="Connect with our team to discuss LIHTC and HUD property management, first-time homebuying guidance, acquisitions, or selling a DMV property."
         buttonLabel="Start a Conversation"
       />
     </main>

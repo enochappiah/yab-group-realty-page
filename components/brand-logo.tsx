@@ -14,7 +14,7 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
           compact ? 'text-xl' : 'text-2xl',
         )}
       >
-        YAB
+        YABGROUP
       </span>
       <span className="my-1 block h-px w-full bg-primary" aria-hidden="true" />
       <span
@@ -25,7 +25,7 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
             : 'text-[0.62rem] tracking-[0.36em]',
         )}
       >
-        GROUP REALTY
+        PROPERTY MANAGEMENT AND REAL ESTATE
       </span>
     </span>
   )

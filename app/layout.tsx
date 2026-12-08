@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s — YAB Group',
   },
   description:
-    'YAB Group offers elevated real estate and property management services in the DMV Area — tailored guidance, full-service management, and investment support for owners and investors.',
+    'YAB Group provides real estate representation for first-time homebuyers, sellers, and investors, alongside specialized affordable housing, LIHTC, and HUD property management for multifamily and single-family portfolios in the DMV Area.',
   icons: {
     icon: [
       {

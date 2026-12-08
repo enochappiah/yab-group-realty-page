@@ -12,8 +12,9 @@ export function SiteFooter() {
               <BrandLogo compact />
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Elevated real estate and property management services for owners
-              and investors across the DMV Area.
+              Real estate brokerage for first-time buyers, sellers, and
+              investors, paired with specialized LIHTC, HUD, multifamily, and
+              single-family property management across the DMV Area.
             </p>
             <a
               href={`mailto:${SITE_EMAIL}`}

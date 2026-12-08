@@ -18,7 +18,7 @@ export interface ServiceCapability {
   description: string
 }
 
-export const SITE_EMAIL = 'info@yabgrouprealestate.com'
+export const SITE_EMAIL = 'contact@yabgroupllc.com'
 
 export const NAV_LINKS = [
   { label: 'About', href: '/about' },
@@ -35,125 +35,180 @@ export const HOME_STATS = [
     label: 'DMV Jurisdictions Served',
   },
   {
-    value: 18,
-    suffix: '+',
-    label: 'Core Management & Advisory Capabilities',
+    value: 1,
+    suffix: '',
+    displayOverride: 'LIHTC · HUD',
+    label: 'Multifamily & Single-Family Compliance',
   },
   {
     value: 100,
     suffix: '%',
-    label: 'Dedicated Asset Protection Focus',
+    label: 'Dedicated Asset & Client Stewardship',
   },
 ] as const
 
 export const FEATURED_PROPERTIES = [
   {
     id: 'dc-townhomes',
-    category: 'RESIDENTIAL',
+    category: 'RESIDENTIAL & HOMEBUYER',
     location: 'Washington, D.C.',
     image: '/images/IMG_4538.JPG',
     imageAlt:
       'Contemporary gabled townhomes at dusk in the DMV area with slate siding and brick accents',
     description:
-      'Contemporary urban townhomes overseen with full-service leasing, proactive maintenance, and transparent owner reporting.',
+      'Contemporary urban townhomes represented for first-time and repeat homebuyers, and overseen with proactive maintenance and transparent owner reporting.',
   },
   {
     id: 'nova-rowhouses',
-    category: 'TOWNHOME PORTFOLIO',
+    category: 'MULTIFAMILY & AFFORDABLE HOUSING',
     location: 'Northern Virginia',
     image: '/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG',
     imageAlt:
       'Modern three-story gray-brick rowhouses with recessed balconies and black-framed windows',
     description:
-      'Architecturally distinctive attached residences positioned for durable occupancy and long-term neighborhood appreciation.',
+      'Well-maintained multifamily and attached residential communities operated with LIHTC and HUD compliance precision, resident care, and durable occupancy.',
   },
   {
     id: 'md-twilight',
-    category: 'INVESTMENT',
+    category: 'SINGLE-FAMILY & INVESTMENT',
     location: 'Maryland',
     image: '/images/IMG_4539.JPG',
     imageAlt:
       'Row of classic Mid-Atlantic colonial townhomes illuminated warmly at twilight',
     description:
-      'High-performing Mid-Atlantic residential holdings structured for reliable cash flow and disciplined capital stewardship.',
+      'Single-family and multi-home Mid-Atlantic holdings structured for dependable cash flow, voucher-program readiness, and disciplined capital stewardship.',
   },
 ] as const
 
 export const WHY_PILLARS = [
   {
     number: '01',
-    title: 'DMV Market Expertise',
+    title: 'Affordable Housing, LIHTC & HUD Expertise',
     description:
-      'Deep hyper-local insight across Washington, D.C., Maryland, and Northern Virginia informs every pricing, leasing, and acquisition decision.',
+      'Specialized regulatory command across Low-Income Housing Tax Credit (LIHTC) and HUD-assisted multifamily and single-family properties — protecting compliance, inspection readiness, and long-term funding integrity.',
   },
   {
     number: '02',
-    title: 'Hands-On Management',
+    title: 'First-Time Buyers & Investor Representation',
     description:
-      'We treat every property as if it were our own — overseeing tenant placement, preventative maintenance, and day-to-day operations with rigor.',
+      'Dedicated brokerage guidance tailored to first-time homebuyers navigating their milestone purchase as well as seasoned investors sourcing high-performing residential and commercial assets across DC, Maryland, and Virginia.',
   },
   {
     number: '03',
-    title: 'Strategic Acquisitions & Sales',
+    title: 'People-Centered Operations & Asset Preservation',
     description:
-      'From sourcing off-market investment properties to executing comparative market analyses and negotiations, we maximize long-term asset value.',
+      'We manage every community and home as if it were our own — uniting responsive resident service, preventative maintenance, and rigorous physical oversight to sustain asset value.',
   },
   {
     number: '04',
-    title: 'Transparent Owner Partnership',
+    title: 'Transparent Reporting & Local Accountability',
     description:
-      'Clear financial reporting and responsive communication empower local, out-of-state, and international investors to hold with confidence.',
+      'Audit-ready financial reporting, clear compliance documentation, and direct communication empower housing partners, local homeowners, out-of-state owners, and international investors to move forward with confidence.',
   },
 ] as const
+
+export const AFFORDABLE_HOUSING_PILLARS: ServiceCapability[] = [
+  {
+    number: '01',
+    title: 'LIHTC Program Compliance & Administration',
+    description:
+      'End-to-end management for Low-Income Housing Tax Credit (LIHTC) multifamily communities and scattered-site single-family homes — covering initial income eligibility certifications, annual recertifications, set-aside monitoring, and state HFA or syndicator audit readiness.',
+  },
+  {
+    number: '02',
+    title: 'HUD-Assisted & Voucher Housing Management',
+    description:
+      'Experienced oversight of HUD multifamily properties, Project-Based Section 8 (PBRA), and Housing Choice Voucher (HCV) single-family rentals, including HAP contract coordination, Fair Housing adherence, and local housing authority liaison across DC, Maryland, and Virginia.',
+  },
+  {
+    number: '03',
+    title: 'NSPIRE Readiness & Physical Asset Preservation',
+    description:
+      'Proactive preventative maintenance, unit turn management, capital improvement planning, and structured property inspections engineered to uphold HUD NSPIRE standards and elevate resident living environments.',
+  },
+  {
+    number: '04',
+    title: 'Financial Stewardship & Regulatory Reporting',
+    description:
+      'Disciplined operating budget administration, utility allowance and rent-schedule compliance, reserve oversight, and transparent monthly owner reporting built for housing developers, syndicators, and private portfolio owners.',
+  },
+]
 
 export const CORE_SERVICES: ServiceCapability[] = [
   {
     number: '01',
-    title: 'Investor Property Management',
+    title: 'Affordable Housing, LIHTC & HUD Management',
     description:
-      'End-to-end operational stewardship engineered to protect physical assets, stabilize occupancy, and maximize net operating income.',
+      'Compliance-driven third-party management for LIHTC and HUD-assisted multifamily communities and single-family properties, uniting regulatory precision with resident-centered operations.',
   },
   {
     number: '02',
-    title: 'Residential & Commercial Property Sales',
+    title: 'Multifamily & Single-Family Property Management',
     description:
-      'Full-representation brokerage for single-family, multi-unit, and commercial transactions across the greater DMV Area.',
+      'Full-service operational stewardship for apartment communities, townhomes, and scattered-site single-family portfolios designed to stabilize occupancy and protect net operating income.',
   },
   {
     number: '03',
-    title: 'Property Marketing & Listing Services',
+    title: 'Resident Placement & Occupancy Compliance',
     description:
-      'Targeted positioning and presentation that attract qualified tenants, buyers, and institutional-minded investors.',
+      'Thorough Fair Housing-compliant screening, income verification, lease execution, and onboarding engineered to reduce turnover and cultivate respectful, long-term communities.',
   },
   {
     number: '04',
-    title: 'Investment Analysis & Consulting',
+    title: 'Residential Brokerage for First-Time & Repeat Buyers',
     description:
-      'Disciplined underwriting, cash-flow modeling, and scenario planning to evaluate acquisitions and portfolio strategy.',
+      'Dedicated buyer representation guiding first-time homebuyers, relocating households, and move-up buyers through financing readiness, neighborhood selection, negotiation, and closing.',
   },
   {
     number: '05',
-    title: 'Property Management Solutions',
+    title: 'Investor & Commercial Property Sales',
     description:
-      'Customized management frameworks tailored for single-asset owners as well as expanding multi-property portfolios.',
+      'Full-representation brokerage for single-family rentals, multifamily assets, and commercial transactions across Washington, D.C., Maryland, and Northern Virginia.',
   },
   {
     number: '06',
-    title: 'Tenant Placement Services',
+    title: 'Property Marketing & Listing Services',
     description:
-      'Rigorous screening, lease structuring, and onboarding designed to reduce vacancy and cultivate reliable long-term tenancy.',
+      'Strategic positioning, photography, and targeted distribution that attract qualified retail homebuyers, prospective residents, and active regional or institutional investors.',
   },
   {
     number: '07',
-    title: 'Market Valuation & Pricing Strategies',
+    title: 'Market Valuation & Investment Underwriting',
     description:
-      'Data-backed rent and sale pricing anchored in real-time DMV submarket comparables and absorption trends.',
+      'Data-backed Comparative Market Analyses (CMAs), rent-comparability studies, and cash-flow modeling grounded in real-time DMV submarket fundamentals.',
   },
   {
     number: '08',
-    title: 'Real Estate Portfolio Growth Planning',
+    title: 'Portfolio Growth & Asset Preservation Planning',
     description:
-      'Long-horizon advisory that aligns refinancing, acquisitions, and dispositions with your wealth-building objectives.',
+      'Long-horizon advisory aligning acquisitions, dispositions, capital planning, and refinancing with your homeownership or multi-asset wealth objectives.',
+  },
+]
+
+export const FIRST_TIME_BUYER_SERVICES: ServiceCapability[] = [
+  {
+    number: '01',
+    title: 'Step-by-Step Homebuyer Consultation',
+    description:
+      'Clear, unhurried guidance from initial budget planning to closing day so first-time homebuyers understand every milestone, contingency, and cost before making an offer.',
+  },
+  {
+    number: '02',
+    title: 'Financing & DMV Assistance Program Navigation',
+    description:
+      'Coordination with trusted local lenders familiar with FHA, VA, and conventional loans as well as regional first-time buyer initiatives across Washington, D.C., Maryland, and Virginia.',
+  },
+  {
+    number: '03',
+    title: 'Neighborhood & Property Curation',
+    description:
+      'Tailored home searches matching your commute, lifestyle, and long-term resale fundamentals across single-family homes, townhomes, and condominiums throughout the DMV.',
+  },
+  {
+    number: '04',
+    title: 'Offer Strategy, Inspections & Closing Advocacy',
+    description:
+      'Data-driven contract structuring, thorough home inspection and appraisal coordination, and steady representation at the negotiating table through key handover.',
   },
 ]
 
@@ -162,133 +217,133 @@ export const ACQUISITION_SERVICES: ServiceCapability[] = [
     number: '01',
     title: 'High-Return Opportunity Identification',
     description:
-      'Pinpoint residential and commercial properties across the DMV with compelling yield and appreciation fundamentals.',
+      'Pinpoint single-family, multifamily, affordable-housing, and commercial properties across the DMV with compelling yield and long-term appreciation fundamentals.',
   },
   {
     number: '02',
-    title: 'Cash Flow & ROI Analysis',
+    title: 'Cash Flow & ROI Underwriting',
     description:
-      'Comprehensive financial underwriting covering operating expenses, rent projections, cap rates, and total return scenarios.',
+      'Comprehensive financial modeling covering operating expenses, market and program rent schedules, cap rates, financing scenarios, and total return projections.',
   },
   {
     number: '03',
-    title: 'Off-Market & Distressed Sourcing',
+    title: 'Off-Market & Value-Add Sourcing',
     description:
-      'Leverage local brokerage relationships to uncover off-market and value-add opportunities before broad market competition.',
+      'Leverage deep local brokerage relationships to uncover off-market, repositioning, and portfolio opportunities ahead of broad market competition.',
   },
   {
     number: '04',
     title: 'Purchase Negotiation & Due Diligence',
     description:
-      'Negotiate favorable acquisition terms while coordinating thorough inspections, appraisals, and closing execution.',
+      'Negotiate favorable acquisition terms while coordinating physical inspections, rent-roll and compliance reviews, appraisals, and seamless closing execution.',
   },
 ]
 
 export const SELLING_SERVICES: ServiceCapability[] = [
   {
     number: '01',
-    title: 'Targeted Buyer & Investor Marketing',
+    title: 'Targeted Homebuyer & Investor Marketing',
     description:
-      'Market properties directly to qualified retail buyers and active regional, national, and international investors.',
+      'Position listings directly in front of qualified first-time and move-up homebuyers alongside active regional, national, and international real estate investors.',
   },
   {
     number: '02',
     title: 'Comparative Market Analysis (CMA)',
     description:
-      'Detailed neighborhood valuation benchmarking to establish clear market positioning and defend asking price.',
+      'Granular neighborhood valuation benchmarking and property-condition analysis to establish defensible pricing and maximize seller equity.',
   },
   {
     number: '03',
-    title: 'Value-Maximizing Pricing Strategy',
+    title: 'Value-Maximizing Pricing & Launch Strategy',
     description:
-      'Strategic launch pricing and private showings or open houses orchestrated to drive competitive offer activity.',
+      'Curated staging guidance, strategic launch pricing, and professionally managed showings designed to generate strong, qualified offer activity.',
   },
   {
     number: '04',
     title: 'Offer Negotiation & Contract-to-Closing',
     description:
-      'Disciplined negotiation and attentive transaction management from executed contract through a seamless closing.',
+      'Disciplined negotiation of price, contingencies, and timelines paired with proactive transaction management from executed contract through settlement.',
   },
 ]
 
 export const PROCESS_STEPS: ServiceCapability[] = [
   {
     number: '01',
-    title: 'Discovery',
+    title: 'Discovery & Alignment',
     description:
-      'We align on your investment horizon, cash-flow targets, risk profile, and existing DMV holdings.',
+      'We align on your goals — whether onboarding a LIHTC or HUD property, purchasing your first home, selling a residence, or expanding an investment portfolio.',
   },
   {
     number: '02',
-    title: 'Strategy & Analysis',
+    title: 'Strategy & Compliance Plan',
     description:
-      'We build a tailored valuation, acquisition, leasing, or management plan backed by local market data.',
+      'We craft a tailored management, regulatory compliance, homebuying, valuation, or acquisition roadmap backed by current DMV market intelligence.',
   },
   {
     number: '03',
     title: 'Execution & Operations',
     description:
-      'Our team handles marketing, negotiations, tenant placement, maintenance, and day-to-day oversight.',
+      'Our team leads negotiations, contract milestones, resident placement, income certifications, preventative maintenance, and daily property operations.',
   },
   {
     number: '04',
-    title: 'Portfolio Growth',
+    title: 'Lasting Stewardship',
     description:
-      'Through transparent reporting and ongoing advisory, we protect asset value and scale your real estate portfolio.',
+      'Through audit-ready reporting, attentive client care, and ongoing advisory, we safeguard compliance, preserve asset quality, and support long-term equity growth.',
   },
 ]
 
 export const ABOUT_VALUES: ServiceCapability[] = [
   {
     number: '01',
-    title: 'Discipline',
+    title: 'Regulatory Integrity',
     description:
-      'Every valuation, acquisition, and leasing decision is anchored in conservative underwriting and local DMV market fundamentals.',
+      'Every LIHTC, HUD, Fair Housing, and brokerage obligation is upheld with meticulous documentation, proactive compliance monitoring, and ethical representation.',
   },
   {
     number: '02',
-    title: 'Accountability',
+    title: 'People-Centered Stewardship',
     description:
-      'We treat every property as if it were our own — taking direct ownership of outcomes, timelines, and asset condition.',
+      'We treat every property and client relationship as if it were our own — fostering well-maintained communities for residents and confident milestones for homebuyers and owners.',
   },
   {
     number: '03',
     title: 'Transparency',
     description:
-      'Clear communication and structured reporting ensure owners have complete visibility into performance at every stage.',
+      'Clear communication, audit-ready financial reporting, and candid market advice give owners, housing partners, and buyers complete visibility at every stage.',
   },
   {
     number: '04',
     title: 'Asset Protection',
     description:
-      'Proactive stewardship, vetted tenancy, and preventive care safeguard capital and preserve long-term equity value.',
+      'Preventative care, inspection readiness, vetted occupancy, and disciplined underwriting safeguard physical condition and preserve long-term equity value.',
   },
 ]
 
 export const CLIENT_PROFILES = [
   {
-    title: 'Local Owners',
-    role: 'DMV AREA MARKET EXPERTISE',
+    title: 'Affordable Housing & Portfolio Owners',
+    role: 'LIHTC · HUD · MULTIFAMILY & SINGLE-FAMILY',
+    image: '/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG',
+    imageAlt: 'Modern three-story brick multifamily residences in Northern Virginia',
+    description:
+      'Compliance-driven property management, NSPIRE readiness, and transparent financial stewardship for owners and developers of LIHTC, HUD-assisted, and market-rate communities.',
+  },
+  {
+    title: 'First-Time & Residential Homebuyers',
+    role: 'PERSONALIZED BUYER & SELLER REPRESENTATION',
     image: '/images/IMG_4538.JPG',
     imageAlt: 'Contemporary three-story townhomes in the DMV Area',
     description:
-      'Hands-on operational support, strategic leasing, and brokerage guidance for property owners living and investing throughout DC, Maryland, and Virginia.',
+      'Clear, step-by-step brokerage guidance for first-time buyers, growing families, and homeowners navigating purchases and sales across Washington, D.C., Maryland, and Virginia.',
   },
   {
-    title: 'Out-of-State Investors',
-    role: 'REMOTE OWNER SUPPORT',
-    image: '/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG',
-    imageAlt: 'Modern three-story brick rowhouses in Northern Virginia',
-    description:
-      'Dependable on-the-ground representation, vendor coordination, and transparent monthly reporting for owners managing DMV holdings from afar.',
-  },
-  {
-    title: 'International Investors',
-    role: 'GLOBAL INVESTOR GUIDANCE',
+    title: 'Local, Out-of-State & Global Investors',
+    role: 'STRATEGIC ACQUISITIONS & REMOTE STEWARDSHIP',
     image: '/images/IMG_4539.JPG',
     imageAlt: 'Twilight colonial townhome row in Maryland',
     description:
-      'Turnkey acquisition advisory, tenant placement, and full-service asset stewardship built for global investors entering the US capital region.',
+      'Disciplined acquisition underwriting, dependable on-the-ground representation, and full-lifecycle asset management for regional, national, and international investors.',
   },
 ] as const
 
@@ -297,57 +352,57 @@ export const PORTFOLIO_PROPERTIES: PropertyItem[] = [
     id: 'contemporary-townhomes',
     title: 'Contemporary Gabled Townhomes',
     category: 'residential',
-    categoryLabel: 'RESIDENTIAL',
+    categoryLabel: 'RESIDENTIAL & HOMEBUYER',
     typeLabel: 'TOWNHOMES',
-    scaleLabel: 'DMV URBAN',
+    scaleLabel: 'FIRST-TIME & MOVE-UP',
     status: 'STABILIZED',
     location: 'WASHINGTON, D.C.',
     image: '/images/IMG_4538.JPG',
     imageAlt: 'Contemporary gabled townhomes at dusk with brick and slate exterior',
     summary:
-      'Modern multi-level townhome residences managed with rigorous tenant screening, preventative care, and strong rent retention.',
+      'Modern multi-level urban townhomes suited for first-time homebuyers and long-term owners, supported with attentive management and preventative care.',
   },
   {
     id: 'brick-rowhouses',
-    title: 'Modern Brick Rowhouses',
+    title: 'Modern Brick Multifamily Residences',
     category: 'residential',
-    categoryLabel: 'RESIDENTIAL',
-    typeLabel: 'MULTI-UNIT',
-    scaleLabel: 'ATTACHED HOMES',
+    categoryLabel: 'AFFORDABLE & MULTIFAMILY',
+    typeLabel: 'MULTIFAMILY · LIHTC / HUD',
+    scaleLabel: 'COMPLIANCE MANAGED',
     status: 'STABILIZED',
     location: 'NORTHERN VIRGINIA',
     image: '/images/168AAB29-C9E0-4E49-9F05-1DAC04DD348D.JPG',
     imageAlt: 'Modern three-story gray-brick rowhouses with black-framed windows',
     summary:
-      'Three-story brick residences offering high-demand transit access, institutional maintenance standards, and steady occupancy.',
+      'Transit-oriented multifamily residences operated with disciplined LIHTC and HUD occupancy compliance, NSPIRE inspection readiness, and steady resident retention.',
   },
   {
     id: 'suburban-collection',
     title: 'Suburban Single-Family Collection',
     category: 'residential',
-    categoryLabel: 'RESIDENTIAL',
+    categoryLabel: 'SINGLE-FAMILY & HUD READY',
     typeLabel: 'SINGLE-FAMILY',
-    scaleLabel: 'RESIDENTIAL',
+    scaleLabel: 'HOMEBUYER & VOUCHER',
     status: 'VALUE-ADD',
     location: 'MARYLAND',
     image: '/images/dillon-kydd-2keCPb73aQY-unsplash.jpg',
     imageAlt: 'Sunlit modern brick-and-siding single-family suburban homes',
     summary:
-      'Well-located single-family homes positioned through strategic pricing, curated renovations, and long-term tenant placement.',
+      'Well-located single-family homes ideal for first-time buyers as well as scattered-site HUD voucher and market-rate rental portfolios.',
   },
   {
     id: 'colonial-townhome-portfolio',
     title: 'Mid-Atlantic Townhome Portfolio',
     category: 'commercial',
     categoryLabel: 'COMMERCIAL & INVESTMENT',
-    typeLabel: 'INVESTOR PORTFOLIO',
-    scaleLabel: 'MULTI-HOME',
+    typeLabel: 'MULTIFAMILY & SCATTERED-SITE',
+    scaleLabel: 'INVESTOR PORTFOLIO',
     status: 'STABILIZED',
     location: 'MARYLAND · DMV',
     image: '/images/IMG_4539.JPG',
     imageAlt: 'Row of five colonial-style townhomes illuminated at sunset',
     summary:
-      'Multi-home investment portfolio acquired and stabilized with disciplined cash-flow underwriting and full-service oversight.',
+      'Multi-home residential investment portfolio acquired and stabilized with disciplined cash-flow underwriting, regulatory oversight, and full-service management.',
   },
   {
     id: 'executive-office-suite',
@@ -375,7 +430,7 @@ export const PORTFOLIO_PROPERTIES: PropertyItem[] = [
     image: '/images/contact-property.png',
     imageAlt: 'Modern twilight architectural residence with warm illuminated windows',
     summary:
-      'High-appeal investment residence guided from acquisition due diligence through strategic lease-up and equity growth.',
+      'High-appeal residential investment guided from acquisition due diligence through strategic lease-up, operational stabilization, and equity growth.',
   },
 ]
 
@@ -391,11 +446,24 @@ export const DMV_MARKETS = [
 ] as const
 
 export const SERVICE_OPTIONS = [
-  { value: 'Property Management', label: 'Property Management' },
-  { value: 'Investor Property Purchase', label: 'Investor Property Purchase' },
+  {
+    value: 'Affordable Housing Management (LIHTC / HUD)',
+    label: 'Affordable Housing Management (LIHTC / HUD)',
+  },
+  {
+    value: 'Multifamily & Single-Family Property Management',
+    label: 'Multifamily & Single-Family Property Management',
+  },
+  {
+    value: 'First-Time Homebuyer Guidance',
+    label: 'First-Time Homebuyer Guidance',
+  },
+  {
+    value: 'Residential & Investor Property Purchase',
+    label: 'Residential & Investor Property Purchase',
+  },
   { value: 'Property Selling', label: 'Property Selling' },
   { value: 'Commercial Real Estate', label: 'Commercial Real Estate' },
-  { value: 'Investment Analysis & Consulting', label: 'Investment Analysis & Consulting' },
-  { value: 'Tenant Placement Services', label: 'Tenant Placement Services' },
+  { value: 'Tenant Placement & Leasing', label: 'Tenant Placement & Leasing' },
   { value: 'General Inquiry', label: 'General Inquiry' },
 ] as const

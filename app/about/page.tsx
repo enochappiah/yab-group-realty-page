@@ -7,7 +7,7 @@ import { ABOUT_VALUES, CLIENT_PROFILES } from '@/lib/site-data'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Learn about YAB Group — our DMV Area market expertise, core values, and hands-on approach to real estate and property management.',
+    'Learn about YAB Group — our DMV real estate brokerage for first-time homebuyers, sellers, and investors, and our specialized LIHTC, HUD, multifamily, and single-family property management expertise.',
 }
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About YAB Group"
         title="Built on Conviction. Driven by Results."
-        subtitle="Combining deep local insight across Washington, D.C., Maryland, and Virginia with disciplined, hands-on property stewardship."
+        subtitle="Combining deep local insight across Washington, D.C., Maryland, and Virginia with specialized affordable housing, LIHTC, and HUD property stewardship — and dedicated representation for homebuyers, sellers, and investors."
         image="/images/about-office.png"
         imageAlt="YAB Group executive office interior overlooking the city skyline"
       />
@@ -30,7 +30,7 @@ export default function AboutPage() {
                 Our Story
               </p>
               <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
-                Maximizing Your Investment Potential, Wherever You Are.
+                People-Centered Stewardship. Institutional Discipline.
               </h2>
               <div className="mt-6 h-px w-10 bg-primary" aria-hidden="true" />
             </Reveal>
@@ -38,23 +38,29 @@ export default function AboutPage() {
             <Reveal delay={100}>
               <div className="space-y-6 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  YAB Group brings deep local knowledge of the DMV Area market
-                  together with a hands-on, detail-driven approach to property
-                  management and real estate advisory. Whether you are a local
-                  owner, managing assets from out of state, or investing
-                  internationally, our team is dedicated to protecting your
-                  property and growing its value.
+                  YAB Group pairs deep hyper-local knowledge of the DMV Area
+                  with a hands-on, detail-driven standard across both real
+                  estate brokerage and property management. On the real estate
+                  side, our advisory extends well beyond investment acquisitions
+                  — we proudly guide first-time homebuyers, families, and
+                  residential sellers through every step of buying and selling
+                  with clarity and confidence.
                 </p>
                 <p>
-                  We treat every property as if it were our own — pairing
-                  transparent reporting with responsive service so owners can
-                  make informed decisions and hold real estate with confidence.
+                  At the forefront of our property management division is
+                  specialized expertise in affordable housing, Low-Income
+                  Housing Tax Credit (LIHTC), and HUD-assisted properties across
+                  both multifamily communities and single-family residences. Our
+                  team brings disciplined regulatory compliance, NSPIRE
+                  inspection readiness, and responsive resident care to every
+                  community we serve.
                 </p>
                 <p>
-                  From strategic acquisitions and market-backed pricing to
-                  vetted tenant placement and full-lifecycle asset management,
-                  every engagement is structured for durable performance across
-                  shifting market cycles.
+                  We treat every home and portfolio as if it were our own —
+                  delivering transparent financial reporting, proactive physical
+                  preservation, and steady partnership for housing developers,
+                  first-time buyers, local homeowners, out-of-state owners, and
+                  international investors.
                 </p>
               </div>
             </Reveal>
@@ -111,7 +117,7 @@ export default function AboutPage() {
               Who We Serve
             </p>
             <h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-foreground md:text-5xl">
-              Tailored Support Across Every Distance
+              Tailored Guidance for Every Client &amp; Portfolio
             </h2>
             <div className="mt-6 h-px w-10 bg-primary" aria-hidden="true" />
           </Reveal>
@@ -151,7 +157,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Partner With a Team That Thinks Long-Term"
-        subtitle="Discover how YAB Group can protect your DMV property and strengthen your portfolio performance."
+        subtitle="Discover how YAB Group supports LIHTC and HUD housing owners, first-time homebuyers, residential sellers, and real estate investors across the DMV Area."
         buttonLabel="Get In Touch"
       />
     </main>

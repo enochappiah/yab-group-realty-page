@@ -173,7 +173,7 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
-          placeholder="Tell us about your property, timeline, or investment goals..."
+          placeholder="Tell us about your LIHTC/HUD property, homebuying timeline, listing, or investment goals..."
           className={inputClass}
           disabled={loading}
         />

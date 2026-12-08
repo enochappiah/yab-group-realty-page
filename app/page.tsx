@@ -7,16 +7,22 @@ import { FEATURED_PROPERTIES, WHY_PILLARS } from '@/lib/site-data'
 
 const DISCIPLINES = [
   {
-    watermark: 'Residential',
-    title: 'Property Management & Leasing',
+    watermark: 'Management',
+    eyebrow: 'LIHTC · HUD · Multifamily & Single-Family',
+    title: 'Affordable Housing & Property Management',
     description:
-      'Full-service residential and investor property management across the DMV Area — combining rigorous tenant placement, proactive maintenance, market valuation, and transparent reporting.',
+      'Compliance-driven third-party management anchored in Low-Income Housing Tax Credit (LIHTC) and HUD-assisted multifamily communities and single-family properties — uniting regulatory precision, NSPIRE readiness, and people-centered resident stewardship.',
+    ctaLabel: 'Explore Management Services',
+    href: '/services#property-management',
   },
   {
-    watermark: 'Commercial',
-    title: 'Acquisitions & Property Sales',
+    watermark: 'Brokerage',
+    eyebrow: 'First-Time Buyers · Sellers · Investors',
+    title: 'Homebuying, Sales & Acquisitions',
     description:
-      'Strategic buyer and seller representation for residential and commercial holdings — from off-market sourcing and ROI underwriting to pricing strategy and contract-to-closing execution.',
+      'Dedicated real estate representation for first-time homebuyers purchasing their first residence as well as sellers and investors executing residential, multifamily, and commercial transactions across Washington, D.C., Maryland, and Virginia.',
+    ctaLabel: 'Explore Brokerage Services',
+    href: '/services#real-estate-brokerage',
   },
 ] as const
 
@@ -56,6 +62,9 @@ export default function HomePage() {
                   <h3 className="relative z-10 -mt-3 font-heading text-2xl font-bold text-foreground md:text-3xl">
                     {discipline.title}
                   </h3>
+                  <p className="mt-3 text-xs font-medium uppercase tracking-widest text-primary">
+                    {discipline.eyebrow}
+                  </p>
                   <div
                     className="my-6 h-px w-8 bg-primary"
                     aria-hidden="true"
@@ -64,10 +73,10 @@ export default function HomePage() {
                     {discipline.description}
                   </p>
                   <Link
-                    href="/services"
+                    href={discipline.href}
                     className="mt-8 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-primary transition-colors hover:text-primary/80"
                   >
-                    Explore Services
+                    {discipline.ctaLabel}
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </article>
@@ -155,9 +164,10 @@ export default function HomePage() {
               </blockquote>
               <div className="mt-8 h-px w-12 bg-primary" aria-hidden="true" />
               <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Whether you are a local DMV owner, managing assets from out of
-                state, or investing internationally, our team protects your
-                property and grows its value.
+                Whether you own LIHTC or HUD-assisted housing, are purchasing
+                your first home, or are managing an investment portfolio locally
+                or from abroad, our team delivers disciplined compliance,
+                personal guidance, and lasting asset protection.
               </p>
             </Reveal>
 
@@ -187,7 +197,7 @@ export default function HomePage() {
       {/* Section 5: Bottom CTA Band */}
       <CtaBand
         title="Ready to Build Something That Lasts?"
-        subtitle="Partner with YAB Group for disciplined property management, acquisitions, and real estate advisory across the DMV Area."
+        subtitle="Partner with YAB Group for affordable housing, LIHTC, and HUD property management, first-time homebuyer guidance, and strategic real estate representation across the DMV Area."
         buttonLabel="Start a Conversation"
       />
     </main>

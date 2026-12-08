@@ -25,16 +25,17 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-10">
         <div className="max-w-3xl">
           <p className="mb-6 text-xs font-medium uppercase tracking-widest text-primary">
-            Real Estate &amp; Property Management &middot; DMV Area
+            Real Estate Brokerage &amp; Property Management &middot; DMV Area
           </p>
           <div className="mb-8 h-px w-12 bg-primary" aria-hidden="true" />
           <h1 className="font-heading text-5xl font-bold leading-none text-white md:text-7xl lg:text-8xl">
             Elevated Real Estate That Endures.
           </h1>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-            Serving the DMV Area with tailored real estate guidance, full-service
-            property management, and investment support for local, out-of-state,
-            and international owners.
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+            Guiding first-time homebuyers, residential sellers, and investors
+            across the DMV Area — alongside specialized affordable housing,
+            LIHTC, and HUD property management for multifamily and single-family
+            portfolios.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link

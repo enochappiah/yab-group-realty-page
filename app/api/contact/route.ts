@@ -1,5 +1,6 @@
 import { Resend } from 'resend'
 import { NextRequest, NextResponse } from 'next/server'
+import { SITE_EMAIL } from '@/lib/site-data'
 
 function escapeHtml(value: string) {
   return value
@@ -42,8 +43,8 @@ export async function POST(request: NextRequest) {
       : ''
 
     const result = await resend.emails.send({
-      from: 'contact@yabgrouprealestate.com',
-      to: 'info@yabgrouprealestate.com',
+      from: SITE_EMAIL,
+      to: SITE_EMAIL,
       replyTo: String(email),
       subject: `New Property Inquiry from ${firstName} ${lastName}`,
       html: `

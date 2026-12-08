@@ -7,7 +7,7 @@ import { DMV_MARKETS, SITE_EMAIL } from '@/lib/site-data'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact YAB Group to request a real estate consultation or a tailored property management proposal in the DMV Area.',
+    'Contact YAB Group to request a LIHTC or HUD property management proposal, first-time homebuyer consultation, or real estate advisory session in the DMV Area.',
 }
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let’s Start a Conversation"
-        subtitle="Share a few details and our team will reach out to schedule your consultation or prepare a tailored property management proposal."
+        subtitle="Whether you are requesting an affordable housing or multifamily management proposal, preparing to purchase your first home, or planning a sale or investment, our team is ready to assist."
         image="/images/contact-property.png"
         imageAlt="Modern twilight architectural residence"
       />
@@ -94,10 +94,11 @@ export default function ContactPage() {
                   />
                   <div>
                     <p className="font-medium text-foreground">
-                      Owner Coverage
+                      Who We Serve
                     </p>
                     <p className="text-muted-foreground">
-                      Local, Out-of-State &amp; International Investors
+                      Affordable Housing Owners (LIHTC &amp; HUD), First-Time
+                      Homebuyers, Sellers &amp; Global Investors
                     </p>
                   </div>
                 </li>
